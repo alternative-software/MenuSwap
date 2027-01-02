@@ -1,0 +1,1 @@
+{"name":"menusnap","private":true,"version":"1.0.0","scripts":{"build":"node build.mjs","test":"node --test test.mjs"},"dependencies":{"qrcode-generator":"1.4.4"}}

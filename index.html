@@ -1,25 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MenuSnap</title>
-  <style>
-    body { max-width: 38rem; margin: 12vh auto; padding: 0 24px; font: 18px/1.6 system-ui, sans-serif; color: #192d27; }
-    h1 { margin: 0; font-size: 2.6rem; letter-spacing: -.04em; }
-    p { margin: 10px 0 28px; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
-    a { color: #096345; text-underline-offset: 4px; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>MenuSnap</h1>
-    <p>MenuSnap helps restaurants and cafés create and manage digital menus. Guests can scan a QR code to view the menu on their phones.</p>
-    <nav aria-label="Legal">
-      <a href="./terms/">Terms of Service</a>
-      <a href="./privacy/">Privacy Policy</a>
-    </nav>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MenuSnap · Café menus</title><link rel="stylesheet" href="style.css"><script defer src="qr.js"></script><script defer src="app.js"></script></head>
+<body><header><a class="brand" href="./">MenuSnap</a><a href="#editor" class="owner">Create a menu ↘</a></header>
+<main>
+<section class="owner"><small>MENU STUDIO / 01</small><h1>From counter<br>to <i>camera.</i></h1>
+<p>Write your café menu, print the QR code and let guests browse on their phones. No app required.</p>
+<form id="editor">
+<label>Café name<input id="cafe" required maxlength="50" value="June Café"></label>
+<label>Menu items<textarea id="items" required maxlength="800" rows="5">Flat white | $4
+Honey oat latte | $5
+Iced matcha | $5
+Cardamom bun | $4</textarea></label>
+<p class="note">One item per line. Separate the price with |</p>
+<fieldset><legend>TikTok · optional</legend>
+<p id="status" role="status">Checking connection…</p>
+<a id="login" hidden href="/auth/start">Continue with TikTok ↗</a>
+<button id="use" hidden type="button">Use name on menu</button>
+<button id="logout" hidden type="button">Sign out</button>
+<select hidden aria-label="Choose a public video" id="posts"><option value="">No video</option></select>
+</fieldset>
+<button class="primary">Create QR code ↗</button>
+<p class="note">The link contains your menu. Anyone with it can read it. Print a new code after each change.</p>
+<p role="alert" id="error"></p>
+</form></section>
+<section id="preview"><small class="owner">LIVE PREVIEW</small><article>
+<svg viewBox="0 0 320 134" aria-hidden="true"><rect width="320" height="134" fill="#ffd692"/><circle cx="160" cy="106" r="94" fill="#fb7844"/><ellipse cx="160" cy="113" rx="80" ry="6" fill="#193e31"/><circle cx="207" cy="77" r="17" fill="none" stroke="#173e30" stroke-width="9"/><path fill="#173e30" d="M111 53h98q0 60-49 60t-49-60"/><ellipse cx="160" cy="53" rx="49" ry="11" fill="#fff9e8"/><ellipse cx="160" cy="55" rx="40" ry="7" fill="#793e25"/><path d="M145 37q-6-6 0-14m15 11q-6-9 0-17m15 20q-6-6 0-14" fill="none" stroke="#fff" stroke-width="4"/></svg>
+<h2 id="title"></h2><div id="rows"></div><a id="watch" hidden target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></article>
+<div id="result" hidden><canvas width="400" height="400" aria-label="Menu QR code"></canvas><a id="download" download="menu.png">Download PNG</a> · <a id="open" target="_blank" rel="noopener">Open menu ↗</a></div>
+</section></main>
+<footer><a href="terms/">Terms of Service</a><a href="privacy/">Privacy Policy</a><a href="mailto:telegramisthebest27@gmail.com">Contact</a></footer>
+</body></html>
