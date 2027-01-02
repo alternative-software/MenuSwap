@@ -1,5 +1,5 @@
 {
- "name":"menusnap",
+ "name":"menuswap",
  "main":"worker.mjs",
  "compatibility_date":"2025-06-01",
  "build":{"command":"npm run build"},

@@ -3,4 +3,3 @@ dist/
 .dev.vars*
 .env*
 .wrangler/
-/qr.js

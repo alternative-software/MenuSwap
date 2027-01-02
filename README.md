@@ -1,9 +1,9 @@
 # MenuSnap · menuswap.site
 
-Cloudflare Worker with static assets. Use the menusnap-cloudflare branch. The old GitHub Pages site on main cannot run OAuth.
+Cloudflare Worker with static assets. GitHub Pages cannot run OAuth.
 
 ## Deploy
-1. In Cloudflare Workers & Pages, import alternative-software/MenuSwap as a Worker. Choose menusnap-cloudflare as production branch, root directory, npm run build and npx wrangler deploy. The configuration binds menuswap.site as a custom domain. Check that the hostname is free of conflicting DNS records. No paid add-ons needed within free limits.
+1. In Cloudflare Workers & Pages, import alternative-software/MenuSwap as a Worker. Choose main as production branch, root directory, npm run build and npx wrangler deploy. The configuration binds menuswap.site as a custom domain. Check that the hostname is free of conflicting DNS records. No paid add-ons needed within free limits.
 2. In TikTok Sandbox enable Login Kit for Web, add your target user and register exactly https://menuswap.site/auth/callback as the redirect. Use https://menuswap.site/ for the site and /terms/ and /privacy/ for the documents. Verify the new URL prefix separately. If TikTok gives you a new verification file, put it at the root of this branch and add its exact name to the file list in build.mjs. The old GitHub verification file is deliberately excluded.
 3. In Worker Settings → Variables and Secrets set TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET as secrets from Sandbox, then deploy. Never commit credentials. For the optional video picker enable Display API and video.list in Sandbox and set ENABLE_VIDEO_LIST=true in the Worker. Without this flag only user.info.basic is requested. No editing, deleting or publishing is implemented. Do not request video.manage for this version.
 4. Test sign-in on the custom domain, including denial, then sign out and check profile removal. Review the legal text, service name and contact details before submission. Sign out clears tab data, not the TikTok grant. Revoke access in TikTok settings.
